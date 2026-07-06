@@ -1,0 +1,530 @@
+/* =========================================================
+   Tanya's Birthday — Blue Sky & Tulips
+   Design tokens
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root{
+  --navy: #223f66;
+  --cornflower: #5d86c2;
+  --cornflower-soft: #8fb0da;
+  --powder: #bcd6ec;
+  --mist: #eef5fb;
+  --cloud: #ffffff;
+  --lilac: #b7a8d9;
+  --lilac-deep: #9a86c4;
+  --text: #33455e;
+  --text-soft: #5c7089;
+  --shadow: rgba(34, 69, 111, 0.16);
+  --radius-arch: 90px 90px 14px 14px;
+  --radius-soft: 22px;
+  --font-display: 'Playfair Display', serif;
+  --font-script: 'Dancing Script', cursive;
+  --font-body: 'Quicksand', sans-serif;
+}
+
+*, *::before, *::after{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: linear-gradient(180deg, #dcebf7 0%, var(--mist) 40%, #ffffff 100%);
+  position: relative;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+img{ max-width: 100%; display: block; }
+
+a{ color: inherit; text-decoration: none; }
+
+h1, h2, h3{
+  font-family: var(--font-display);
+  color: var(--navy);
+  margin: 0 0 .4em;
+  font-weight: 600;
+}
+
+p{ margin: 0 0 1em; }
+
+.page{
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 0;
+}
+
+/* =========================================================
+   Drifting cloud background
+   ========================================================= */
+.sky{
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cloud{
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  opacity: .8;
+  box-shadow: 0 8px 30px rgba(120,150,190,0.15);
+}
+.cloud::before, .cloud::after{
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud--a{ width: 140px; height: 46px; top: 8%; left: -20%; animation: drift 70s linear infinite; }
+.cloud--a::before{ width: 80px; height: 80px; top: -40px; left: 18px; }
+.cloud--a::after{ width: 60px; height: 60px; top: -26px; left: 74px; }
+
+.cloud--b{ width: 100px; height: 34px; top: 22%; left: -15%; opacity: .6; animation: drift 95s linear infinite; animation-delay: -30s; }
+.cloud--b::before{ width: 56px; height: 56px; top: -28px; left: 12px; }
+.cloud--b::after{ width: 40px; height: 40px; top: -18px; left: 52px; }
+
+.cloud--c{ width: 170px; height: 54px; top: 4%; left: -25%; opacity: .55; animation: drift 120s linear infinite; animation-delay: -60s; }
+.cloud--c::before{ width: 90px; height: 90px; top: -46px; left: 24px; }
+.cloud--c::after{ width: 70px; height: 70px; top: -32px; left: 96px; }
+
+.cloud--d{ width: 110px; height: 38px; top: 35%; left: -18%; opacity: .5; animation: drift 80s linear infinite; animation-delay: -15s; }
+.cloud--d::before{ width: 60px; height: 60px; top: -30px; left: 14px; }
+.cloud--d::after{ width: 46px; height: 46px; top: -20px; left: 56px; }
+
+@keyframes drift{
+  from{ transform: translateX(0); }
+  to{ transform: translateX(140vw); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .cloud{ animation: none !important; }
+}
+
+/* =========================================================
+   Tulip garden footer motif
+   ========================================================= */
+.tulip-garden{
+  position: relative;
+  z-index: 2;
+  margin-top: 80px;
+  width: 100%;
+  line-height: 0;
+}
+.tulip-garden svg{ width: 100%; height: auto; display: block; }
+
+.site-footer{
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: 1.3rem;
+  color: var(--navy);
+  background: var(--navy);
+  padding: 10px 20px 26px;
+  margin-top: -2px;
+}
+.site-footer span{ opacity: .9; color: #eaf3fb; }
+
+/* =========================================================
+   Buttons & links
+   ========================================================= */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 34px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--cornflower), var(--navy));
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: .02em;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  box-shadow: 0 10px 24px var(--shadow);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.btn:hover{ transform: translateY(-3px); box-shadow: 0 14px 30px var(--shadow); }
+.btn:focus-visible{ outline: 3px solid var(--lilac-deep); outline-offset: 3px; }
+
+.back-link{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--cornflower);
+  padding: 8px 18px;
+  border: 2px solid var(--powder);
+  border-radius: 999px;
+  background: #ffffffb0;
+  transition: all .2s ease;
+}
+.back-link:hover{ background: var(--cornflower); color: #fff; border-color: var(--cornflower); }
+.back-link:focus-visible{ outline: 3px solid var(--lilac-deep); outline-offset: 2px; }
+
+/* =========================================================
+   Reusable "arch" card (signature shape)
+   ========================================================= */
+.arch-card{
+  background: #ffffffcc;
+  backdrop-filter: blur(6px);
+  border: 1px solid #ffffff;
+  border-radius: var(--radius-arch);
+  box-shadow: 0 16px 40px var(--shadow);
+  padding: 40px 28px 28px;
+  position: relative;
+}
+
+.icon-badge{
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--powder), var(--cornflower-soft));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+}
+.icon-badge svg{ width: 28px; height: 28px; }
+
+/* =========================================================
+   Utility
+   ========================================================= */
+.center{ text-align: center; }
+.eyebrow{
+  font-family: var(--font-script);
+  font-size: 1.5rem;
+  color: var(--cornflower);
+  display: block;
+  margin-bottom: -6px;
+}
+.subtitle{
+  color: var(--text-soft);
+  font-size: 1.05rem;
+  max-width: 560px;
+  margin: 0 auto 10px;
+}
+.placeholder{
+  color: #8093ab;
+  font-style: italic;
+}
+.top-nav{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* =========================================================
+   Password gate (index.html)
+   ========================================================= */
+.lock-screen{
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.lock-card{
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  padding: 52px 34px 40px;
+}
+.lock-icon{
+  width: 64px; height: 64px;
+  margin: 0 auto 18px;
+  color: var(--cornflower);
+}
+.lock-hint{
+  font-style: italic;
+  color: var(--text-soft);
+  font-size: .95rem;
+  margin: 4px 0 22px;
+  padding: 10px 16px;
+  background: var(--mist);
+  border-radius: 14px;
+  border: 1px dashed var(--powder);
+}
+.lock-input{
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--powder);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  text-align: center;
+  outline: none;
+  margin-bottom: 16px;
+  color: var(--navy);
+  background: #fff;
+  transition: border-color .2s ease;
+}
+.lock-input:focus{ border-color: var(--cornflower); }
+.lock-error{
+  color: #b0507a;
+  font-size: .9rem;
+  min-height: 20px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.shake{ animation: shake .4s ease; }
+@keyframes shake{
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-8px); }
+  40%, 60% { transform: translateX(8px); }
+}
+
+/* =========================================================
+   Home hub
+   ========================================================= */
+.hero{
+  text-align: center;
+  padding: 10px 0 30px;
+}
+.hero h1{
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+}
+.hero .script{
+  font-family: var(--font-script);
+  font-size: clamp(3rem, 9vw, 5rem);
+  color: var(--cornflower);
+  display: block;
+  line-height: 1;
+  margin: 4px 0 14px;
+}
+.hero-photo{
+  width: min(340px, 80vw);
+  margin: 28px auto 8px;
+  border-radius: var(--radius-arch);
+  overflow: hidden;
+  border: 8px solid #fff;
+  box-shadow: 0 20px 50px var(--shadow);
+}
+.hero-photo img{ width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/5; }
+
+.nav-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+  margin: 46px 0 20px;
+}
+@media (max-width: 640px){
+  .nav-grid{ grid-template-columns: 1fr; }
+}
+.nav-card{
+  text-align: center;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.nav-card:hover{ transform: translateY(-6px); box-shadow: 0 22px 46px var(--shadow); }
+.nav-card h3{ font-size: 1.3rem; margin-bottom: 6px; }
+.nav-card p{ color: var(--text-soft); font-size: .95rem; margin-bottom: 0; }
+
+/* =========================================================
+   Our Journey — timeline
+   ========================================================= */
+.timeline{
+  position: relative;
+  margin: 50px 0 10px;
+  padding-left: 0;
+}
+.timeline::before{
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(var(--powder), var(--cornflower-soft));
+  transform: translateX(-50%);
+}
+.milestone{
+  position: relative;
+  width: 50%;
+  padding: 0 44px 60px;
+}
+.milestone:nth-child(odd){ left: 0; text-align: right; }
+.milestone:nth-child(even){ left: 50%; text-align: left; }
+.milestone-marker{
+  position: absolute;
+  top: 2px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--cornflower);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--cornflower);
+  z-index: 1;
+}
+.milestone:nth-child(odd) .milestone-marker{ right: -20px; }
+.milestone:nth-child(even) .milestone-marker{ left: -20px; }
+.milestone-marker svg{ width: 20px; height: 20px; }
+.milestone-date{
+  font-family: var(--font-script);
+  color: var(--cornflower);
+  font-size: 1.2rem;
+  display: block;
+  margin-bottom: 2px;
+}
+.milestone h3{ font-size: 1.2rem; margin-bottom: 8px; }
+.milestone p{ color: var(--text-soft); font-size: .96rem; }
+
+@media (max-width: 720px){
+  .timeline::before{ left: 22px; }
+  .milestone, .milestone:nth-child(odd), .milestone:nth-child(even){
+    width: 100%; left: 0; text-align: left; padding: 0 0 46px 62px;
+  }
+  .milestone:nth-child(odd) .milestone-marker,
+  .milestone:nth-child(even) .milestone-marker{ left: 2px; right: auto; }
+}
+
+/* =========================================================
+   Why I Love You — reasons grid
+   ========================================================= */
+.reasons-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 46px 0;
+}
+@media (max-width: 900px){ .reasons-grid{ grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px){ .reasons-grid{ grid-template-columns: 1fr; } }
+.reason-card{ text-align: center; }
+.reason-card h3{ font-size: 1.15rem; }
+.reason-card p{ font-size: .95rem; color: var(--text-soft); }
+
+/* =========================================================
+   Special Memories — gallery + lightbox
+   ========================================================= */
+.gallery-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 44px 0;
+}
+@media (max-width: 900px){ .gallery-grid{ grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px){ .gallery-grid{ grid-template-columns: repeat(2, 1fr); } }
+
+.gallery-item{
+  border-radius: var(--radius-soft);
+  overflow: hidden;
+  border: 5px solid #fff;
+  box-shadow: 0 10px 26px var(--shadow);
+  cursor: pointer;
+  position: relative;
+  aspect-ratio: 1/1;
+  background: #fff;
+  transition: transform .25s ease;
+}
+.gallery-item:hover{ transform: translateY(-5px) scale(1.02); }
+.gallery-item img{ width: 100%; height: 100%; object-fit: cover; }
+.gallery-caption{
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(0deg, rgba(34,63,102,.72), transparent);
+  color: #fff;
+  font-size: .78rem;
+  padding: 18px 10px 8px;
+  text-align: center;
+}
+
+.lightbox{
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(20, 34, 54, .82);
+  display: none;
+  align-items: center; justify-content: center;
+  padding: 30px;
+}
+.lightbox.open{ display: flex; }
+.lightbox-content{ max-width: 640px; width: 100%; text-align: center; }
+.lightbox-content img{
+  width: 100%; border-radius: var(--radius-soft);
+  border: 6px solid #fff;
+  max-height: 70vh; object-fit: cover;
+}
+.lightbox-caption{ color: #fff; margin-top: 14px; font-family: var(--font-script); font-size: 1.3rem; }
+.lightbox-close{
+  position: absolute; top: 22px; right: 28px;
+  background: none; border: none; color: #fff;
+  font-size: 2rem; cursor: pointer; line-height: 1;
+}
+
+/* =========================================================
+   For You — envelope + letter
+   ========================================================= */
+.envelope-wrap{ display: flex; justify-content: center; margin: 30px 0 10px; }
+.envelope{
+  position: relative;
+  width: 300px;
+  height: 200px;
+  cursor: pointer;
+  perspective: 1000px;
+}
+.envelope-back{
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--powder), var(--cornflower-soft));
+  border-radius: 10px;
+  box-shadow: 0 16px 40px var(--shadow);
+}
+.envelope-flap{
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  clip-path: polygon(0 0, 50% 55%, 100% 0);
+  background: linear-gradient(135deg, var(--cornflower), var(--navy));
+  transform-origin: top;
+  transition: transform .7s cubic-bezier(.4,.2,.2,1);
+  border-radius: 10px 10px 0 0;
+  z-index: 3;
+}
+.envelope-heart{
+  position: absolute; top: 46%; left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff; z-index: 2;
+  width: 30px; height: 30px;
+}
+.envelope-note{
+  position: absolute;
+  top: 10%; left: 8%; right: 8%;
+  height: 85%;
+  background: #fffaf3;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.15);
+  transform: translateY(0);
+  transition: transform .6s ease .1s;
+  z-index: 1;
+}
+.envelope.open .envelope-flap{ transform: rotateX(180deg); z-index: 0; }
+.envelope.open .envelope-note{ transform: translateY(-64%); }
+.envelope-hint{
+  text-align: center;
+  font-family: var(--font-script);
+  color: var(--cornflower);
+  font-size: 1.2rem;
+  margin-top: 6px;
+}
+.letter-card{
+  max-width: 640px;
+  margin: 46px auto 0;
+  padding: 50px 44px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.letter-card.show{ opacity: 1; transform: translateY(0); }
+.letter-card p{ font-size: 1.05rem; }
+.letter-signoff{
+  margin-top: 26px;
+  font-family: var(--font-script);
+  font-size: 1.8rem;
+  color: var(--navy);
+  text-align: right;
+}
